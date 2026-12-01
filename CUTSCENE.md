@@ -1,9 +1,21 @@
 # Menu-to-Depth-1 cutscene test build
 
-Pull the `copilot/menu-to-depth1-cutscene` branch and build with:
+The cutscene is integrated directly in `game.c`; no wrapper or macro interception is needed.
+
+## Pull
 
 ```bash
-gcc -O3 -march=native -flto -o game game_transition.c -lm -lpthread -ldl
+git fetch origin
+git switch copilot/menu-to-depth1-cutscene
 ```
 
-This wrapper includes the existing `game.c` and adds the transition after the difficulty menu closes. It does not modify the existing opening script.
+## Build and run
+
+Use the normal build command:
+
+```bash
+gcc -O3 -march=native -flto -o game game.c -lm -lpthread -ldl
+./game
+```
+
+After selecting a difficulty and confirming it, the short menu transition plays before Depth 1 starts.
